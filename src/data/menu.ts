@@ -102,7 +102,7 @@ export const categories: Category[] = [
         id: 'kit1-com-torta',
         name: 'Kit Torta 1',
         type: 'kit-with-cake',
-        price: 162.50,
+        price: 167,
         pelotine: 'com-only',
         description: `50 salgados + 20 doces (10 Brigadeiro • 10 Branquinho) + Torta Redonda Mini (10 fatias)\nSalgados: 10 Empadinha Folhada • 10 Cachorrinho Folhado • 10 Pastel de Calabresa • 10 Risoles de Frango • 10 Risoles de Carne`,
         fillings: ['Branquinho e Brigadeiro', 'Marta Rocha'],

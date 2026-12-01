@@ -148,7 +148,7 @@ Pelotine is a chocolate coating applied to salgados and doces. The `pelotine` fi
 - **Doces Tradicionais:** all items `com-only`
 - **Kits 1/2/3:** `sem-com` toggle (sem = R$120, com = R$125)
 - **Kit Vegetariano:** `com-only` (always R$138,75)
-- **Kit Torta 1:** `com-only` (always R$162,50)
+- **Kit Torta 1:** `com-only` (always R$167,00; was R$162,50 until 2026-12-01)
 - **Kit Torta 2:** `sem-com` (sem = R$300, com = R$305)
 
 ---
@@ -251,7 +251,7 @@ Fillings: Branquinho e Brigadeiro, Marta Rocha.
 | Kit Salgado 1 / 2 / 3 — sem pelotine | R$120,00 (100 un) |
 | Kit Salgado 1 / 2 / 3 — com pelotine | R$125,00 (100 un) |
 | Kit Salgado Vegetariano — com pelotine | R$138,75 (100 un) |
-| Kit Torta 1 — com pelotine | R$162,50 |
+| Kit Torta 1 — com pelotine | R$167,00 (was R$162,50 until 2026-12-01) |
 | Kit Torta 2 — sem pelotine | R$300,00 |
 | Kit Torta 2 — com pelotine | R$305,00 |
 | Salgados Lanche (all except pizza) | R$12,00/un |
