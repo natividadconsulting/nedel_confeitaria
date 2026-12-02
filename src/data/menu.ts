@@ -750,7 +750,7 @@ export const categories: Category[] = [
         name: 'Pastel Assado',
         type: 'per-unit',
         unitPrice: 12,
-        flavors: ['Frango', 'Frango com Palmito', 'Presunto e Queijo', 'Calabresa e Carne'],
+        flavors: ['Frango', 'Frango com Palmito', 'Presunto e Queijo', 'Calabresa', 'Carne'],
       },
       {
         id: 'pizza-brotinho',
