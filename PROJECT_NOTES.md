@@ -215,7 +215,7 @@ Belong in **Salgados Especiais** under "Especialidades" subcategory, per-unit on
 All Risoles use standard Salgados Tradicionais pricing (R$1,40/un · R$70/50un · R$130/100un). A separate RISOLES_BULK at R$1,25 was incorrect and removed.
 
 ### Salgados Tradicionais — Fritos Order
-Confirmed order: Risoles de Presunto e Queijo → Enroladinho de Salsicha → Bolinha de Queijo → Croquete de Frango com Requeijão → Croquete de Carne com Requeijão.
+Confirmed order: Risoles de Presunto e Queijo → Enroladinho de Salsicha → Bolinha de Queijo → Croquete de Carne com Requeijão. (Croquete de Frango com Requeijão discontinued, Roseli via Thaisa 2026-12-01; Kibe Tradicional too.)
 
 ### Bolos category order
 Bolos Tradicionais appears before Bolos Caseiros Especiais in the category tabs (ascending price: R$29,90 → R$34,90).

@@ -429,13 +429,6 @@ export const categories: Category[] = [
         bulkOptions: SALGADOS_TRAD_BULK,
       },
       {
-        id: 'croquete-frango-requeijao',
-        name: 'Croquete de Frango com Requeijão',
-        type: 'bulk',
-        subcategory: 'Fritos',
-        bulkOptions: SALGADOS_TRAD_BULK,
-      },
-      {
         id: 'croquete-queijo',
         name: 'Croquete de Carne com Requeijão',
         type: 'bulk',
@@ -479,14 +472,6 @@ export const categories: Category[] = [
         name: 'Mini Pizza Portuguesa',
         type: 'bulk',
         subcategory: 'Mini Pizzas',
-        pelotine: 'com-only',
-        bulkOptions: SALGADOS_ESP_BULK,
-      },
-      {
-        id: 'kibe-tradicional',
-        name: 'Kibe Tradicional',
-        type: 'bulk',
-        subcategory: 'Kibes',
         pelotine: 'com-only',
         bulkOptions: SALGADOS_ESP_BULK,
       },
