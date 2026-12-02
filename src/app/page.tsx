@@ -69,7 +69,8 @@ export default function Home() {
 
         {/* Category tabs */}
         <div className="overflow-x-auto scrollbar-hide">
-          <div className="flex gap-1.5 px-4 pb-3 min-w-max">
+          {/* Phones/tablets: one swipeable row. Desktop (lg+): wrap and center so every category is visible without sideways scrolling. */}
+          <div className="flex gap-1.5 px-4 pb-3 min-w-max lg:min-w-0 lg:flex-wrap lg:justify-center lg:max-w-7xl lg:mx-auto">
             {categories.map(cat => (
               <button
                 key={cat.id}
