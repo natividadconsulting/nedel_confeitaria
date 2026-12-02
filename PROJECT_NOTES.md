@@ -147,7 +147,8 @@ Pelotine is a chocolate coating applied to salgados and doces. The `pelotine` fi
 - **Salgados Diferenciados:** all items `com-only`
 - **Doces Tradicionais:** all items `com-only`
 - **Kits 1/2/3:** `sem-com` toggle (sem = R$130, com = R$135)
-- **Kit Vegetariano:** `com-only` (always R$138,75)
+- **Kit Vegetariano:** `com-only` (always R$143,75)
+- **Kit de Natal:** no pelotine choice (catalog doesn't offer one), R$320
 - **Kit Torta 1:** `com-only` (always R$167,00; was R$162,50 until 2026-12-01)
 - **Kit Torta 2:** `sem-com` (sem = R$315, com = R$320)
 
@@ -252,7 +253,8 @@ Re-read from the Nedel WhatsApp catalog on 2026-12-01 (every product image). Pri
 |------|-------|
 | Kit Salgado 1 / 2 / 3 — sem pelotine | R$130,00 (100 un) |
 | Kit Salgado 1 / 2 / 3 — com pelotine | R$135,00 (100 un; catalog shows sem only, com follows the salgados +R$5) |
-| Kit Salgado Vegetariano — com pelotine | R$138,75 (100 un; NOT in the 2026-12-01 catalog, price unconfirmed) |
+| Kit Salgado Vegetariano — com pelotine | R$143,75 (100 un; Roseli sent the kit image 2026-12-01; was R$138,75) |
+| Kit de Natal (seasonal, Dec 2026) | R$320,00 (100 salgados + 50 doces + torta 15 fatias; fixed combo) |
 | Kit Torta 1 — com pelotine | R$167,00 (was R$162,50 until 2026-12-01) |
 | Kit Torta 2 — sem pelotine | R$315,00 |
 | Kit Torta 2 — com pelotine | R$320,00 (catalog shows R$315 only; +R$5 as before, unconfirmed) |

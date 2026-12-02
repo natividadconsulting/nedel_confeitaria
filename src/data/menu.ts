@@ -63,6 +63,13 @@ export const categories: Category[] = [
     description: 'Combos completos para sua festa',
     products: [
       {
+        id: 'kit-natal',
+        name: 'Kit de Natal',
+        type: 'kit',
+        price: 320,
+        description: '100 salgados + 50 doces + Torta 15 fatias',
+      },
+      {
         id: 'kit1',
         name: 'Kit Salgado 1',
         type: 'kit',
@@ -96,7 +103,7 @@ export const categories: Category[] = [
         id: 'kit-vegetariano',
         name: 'Kit Salgado Vegetariano',
         type: 'kit',
-        price: 138.75,
+        price: 143.75,
         priceNote: '100 unidades',
         pelotine: 'com-only',
         description: '25 Bolinha de Queijo • 25 Pastel Assado de Palmito • 25 Pastel Assado de Azeitona • 25 Mini Pizza Portuguesa',
