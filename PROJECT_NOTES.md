@@ -303,3 +303,21 @@ Sections reviewed and confirmed accurate as of 2026-07-25. Prices, item names, f
 - Delivery fee calculation
 - Product photos (bandwidth note: compress to <100 KB when added)
 - WhatsApp Business API for server-side order notifications (orders still sent by the customer manually)
+
+## Ideas (not decided, not built)
+
+Added 2026-12-01 (Jonas). Possible next things we could build for Nedel; nothing agreed with the family yet.
+
+- **WhatsApp receptionist.** An assistant on the Nedel WhatsApp that answers the routine questions (menu, prices,
+  flavors, sizes, hours, pickup or delivery), sends the ordering link, takes simple encomendas in the same format the
+  site's checkout produces, and hands anything else to staff. It would read prices and items from `src/data/menu.ts`,
+  so it never quotes a price the site doesn't have. To check before proposing it: the number runs on the WhatsApp
+  Business app today, and an automated assistant needs the WhatsApp Business Platform (Cloud API); confirm what that
+  means for the existing number and the catalog, and the per-conversation cost, from Meta's current docs.
+- **Voice receptionist.** An AI that answers the bakery's phone in Portuguese for the same questions and orders,
+  passing anything unusual to a person. The voice stack could be shared with the AI Call Center work in
+  `nc_dev/services/ai_call_center/` (outbound interviews there, inbound calls here).
+- **How they connect:** both would write orders into the order book planned on board #252 (encomendas with due date,
+  sinal and status), so phone, WhatsApp and site orders land in one list for Roseli.
+- **Before building:** ask Roseli and Thaisa which questions and orders take the most staff time (and how many calls
+  and chats a day), and get Jonas's OK before any paid API (WhatsApp Platform, voice, model calls).
