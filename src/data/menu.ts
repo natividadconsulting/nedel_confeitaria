@@ -727,7 +727,7 @@ export const categories: Category[] = [
       },
       {
         id: 'empadinha-francesa-frango-legumes',
-        name: 'Empadinha Francesa de Frango com Legumes',
+        name: 'Empadinha Francesa de Frango com Tomate Seco',
         type: 'bulk',
         subcategory: 'Especiais',
         pelotine: 'com-only',
