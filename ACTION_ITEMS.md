@@ -4,7 +4,7 @@ Open questions for Roseli / Thaisa from the 2026-12-01 catalog re-read (`/nedel-
 
 - [ ] **Kibe Tradicional** and **Croquete de Frango com Requeijão:** both were in the July catalog; the redesigned catalog images no longer show them (only Kibe com Requeijão and Croquete de Carne). Still sold? Site keeps them at the new prices until answered.
 - [ ] **Doces Gourmet (R$2,50, 5 flavors):** in the July catalog, gone from the current one. Still sold, and at what price?
-- [ ] **Kit Vegetariano (R$138,75):** never in the catalog (price came from Roseli in July). Every other price went up ~8%, so this one is probably stale. New price?
+- [ ] **Kit Vegetariano (R$138,75):** not in the July catalog screenshots (`menu_images/`) or today's catalog; the price came from the first build (July). Most other prices went up 3-12% (quiche 36%), so this one is probably stale. New price?
 - [ ] **Kit de Natal** (catalog, R$320: 100 salgados + torta 15 fatias + 50 doces): put it on the site for December?
 
 Settled without asking (2026-12-01):

@@ -42,3 +42,6 @@ next-env.d.ts
 
 # private case file (own private repo: natividadconsulting/nedel_case_file)
 /case_file/
+
+# local Claude settings
+.claude/settings.local.json

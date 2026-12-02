@@ -137,7 +137,7 @@ Pelotine is a chocolate coating applied to salgados and doces. The `pelotine` fi
 
 | `pelotine` value | Behavior |
 |-----------------|----------|
-| `undefined` | Pelotine toggle shown only for salgados bulk at 100 units (Salgados Tradicionais). Price: +4% rounded up to nearest R$0,25. |
+| `undefined` | Pelotine toggle shown only for salgados bulk at 100 units (Salgados Tradicionais). Price: the tier's `priceWithPelotine` (the catalog's own com price, R$135 since 2026-12-01); +4% rounded up to R$0,25 only when that field is missing. |
 | `'sem-com'` | Toggle always shown regardless of quantity or type. Used on Kit Torta 2 and individual Kit Salgados 1/2/3. |
 | `'com-only'` | Always com pelotine — no toggle. Price shown is already the com pelotine price. |
 
@@ -273,7 +273,7 @@ Re-read from the Nedel WhatsApp catalog on 2026-12-01 (every product image). Pri
 
 ## QA Status
 
-Sections reviewed and confirmed accurate as of 2026-07-25:
+Sections reviewed and confirmed accurate as of 2026-07-25. Prices, item names, flavors and kit contents re-checked against the full WhatsApp catalog on 2026-12-01 (`/nedel-prices`); open questions in `ACTION_ITEMS.md`:
 
 - ✅ Kits
 - ✅ Tortas Tradicionais
