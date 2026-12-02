@@ -36,7 +36,7 @@ Six product types defined in `src/types/index.ts`. The `type` field on each prod
 | Type | Modal shows | Example |
 |------|-------------|---------|
 | `simple` | Price + qty stepper | Torta Fria, Quiches, Bolos |
-| `kit` | Description + fixed price + qty stepper | Kit Salgado 1, 2, 3, Vegetariano |
+| `kit` | Description + fixed price + qty stepper | Kit de Natal (seasonal), Kit Salgado 1, 2, 3, Vegetariano |
 | `kit-with-cake` | Description + filling picker + price | Kit Torta 1, Kit Torta 2 |
 | `cake` | Grouped size grid + optional filling/flavor picker | All Tortas |
 | `bulk` | Tier selector (per unit / 50un / 100un) + optional qty stepper + optional pelotine toggle | All Salgados bulk, Doces Tradicionais |
@@ -194,6 +194,7 @@ Fields collected at checkout:
 - **Tortas Tradicionais & Especiais structure:** Each torta/sabor is its own top-level product card. Clicking opens a grouped size picker. 18 cards for Tradicionais, 8 for Especiais.
 - **Tortas Sobremesa:** Each dessert type is its own card (Cheesecake, Pudim, etc.). All share 3 sizes (Mini/Pequena/Média). Cheesecake has a flavor picker (Ninho, Nutella, Doce de Leite).
 - **Pelotine label:** Just "Pelotine" — no "(coperinha)" clarification.
+- **Category tabs (2026-12-01):** phones and tablets get one swipeable row; at `lg` (1024px+) the tabs wrap and center (2 rows from ~1280px, 3 at 1024px). Before, 4 categories (Doces Gourmet, Doces Especiais, both Bolos) sat off-screen on desktop with no way to see them.
 - **Bandeja → Caixa:** User-facing text uses "Caixa" and "Montar Sua Caixa". Internal component is still named `BandejaModal`.
 
 ---
