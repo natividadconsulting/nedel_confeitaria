@@ -15,6 +15,10 @@ All UI text is in **Portuguese**. Prices are in **BRL (R$)**.
 **Business WhatsApp:** +55 51 997508060
 **PIX key:** 51997508060
 
+## Updating prices
+
+Prices follow the Nedel WhatsApp Business catalog. Run `/nedel-prices` (`.claude/skills/nedel-prices/SKILL.md`): it reads every catalog image via WhatsApp Web in Chrome, checks the first build's deliberate choices, updates code + docs and verifies the live site.
+
 ## Commands
 
 ```bash
