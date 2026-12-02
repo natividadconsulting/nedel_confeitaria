@@ -1,6 +1,6 @@
 # Action Items — Nedel Confeitaria
 
-Open questions for Roseli / Thaisa from the 2026-12-01 catalog re-read (`/nedel-prices`):
+Open questions for Roseli / Thaisa from the 2026-12-01 catalog re-read (`/nedel-prices`). Sent to Thaisa on WhatsApp 2026-12-01 7:25 PM to forward to Roseli; waiting on the answers:
 
 - [ ] **Kibe Tradicional** and **Croquete de Frango com Requeijão:** both were in the July catalog; the redesigned catalog images no longer show them (only Kibe com Requeijão and Croquete de Carne). Still sold? Site keeps them at the new prices until answered.
 - [ ] **Doces Gourmet (R$2,50, 5 flavors):** in the July catalog, gone from the current one. Still sold, and at what price?
