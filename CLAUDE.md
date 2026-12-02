@@ -55,8 +55,8 @@ No backend. No database. No external payment API. Everything is client-side; che
 - **Tortas Tradicionais** — 8 sizes × 16 recheios
 - **Tortas Especiais** — 8 sizes × 6 sabores (pricier tier)
 - **Tortas Sobremesa** — 3 sizes × 7 sabores (cheesecake, banoffe, red velvet, etc.)
-- **Torta Fria** — R$85/unit
-- **Quiches** — 4 flavors, R$70 (15 fatias)
+- **Torta Fria** — R$95/unit
+- **Quiches** — 6 flavors, R$95 (15 fatias)
 - **Salgados Tradicionais** — ~20 items, Assados/Fritos subcategories, bulk pricing
 - **Salgados Especiais** — mini pizzas, kibes, empadinhas francesas, bulk pricing
 - **Salgados Diferenciados** — canapés, mini croissants, pastéis suíços, bulk pricing

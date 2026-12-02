@@ -29,7 +29,7 @@ export default function BandejaModal({ products, categoryId, categoryName, onClo
     const opts = products[0]?.bulkOptions ?? []
     const t50 = opts.find(o => o.quantity === 50)
     const t100 = opts.find(o => o.quantity === 100)
-    return { 50: t50?.price ?? 67.50, 100: t100?.price ?? 120 }
+    return { 50: t50?.price ?? 70, 100: t100?.price ?? 130, pel100: t100?.priceWithPelotine }
   }, [products])
 
   const total = Object.values(quantities).reduce((s, q) => s + q, 0)
@@ -37,7 +37,7 @@ export default function BandejaModal({ products, categoryId, categoryName, onClo
 
   const showPelotine = categoryId === 'salgados-tradicionais' && bandejaSize === 100
   const tierPrice = showPelotine && withPelotine
-    ? roundUp25(tiers[100] * 1.04)
+    ? (tiers.pel100 ?? roundUp25(tiers[100] * 1.04))
     : tiers[bandejaSize]
 
   const grouped = products.reduce<Record<string, Product[]>>((acc, p) => {
@@ -139,7 +139,7 @@ export default function BandejaModal({ products, categoryId, categoryName, onClo
                       : 'border-stone-200 text-stone-600 hover:border-stone-300'
                   }`}
                 >
-                  Com Pelotine <span className="text-xs font-normal">({formatPrice(roundUp25(tiers[100] * 1.04))})</span>
+                  Com Pelotine <span className="text-xs font-normal">({formatPrice(tiers.pel100 ?? roundUp25(tiers[100] * 1.04))})</span>
                 </button>
               </div>
             </div>

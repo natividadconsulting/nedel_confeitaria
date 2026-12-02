@@ -118,16 +118,16 @@ A multi-item bulk builder shown as a banner at the top of eligible categories. A
 
 **Pelotine in BandejaModal:**
 - Only shown for **Salgados Tradicionais at 100 unidades** (matches the same rule as the individual product modal)
-- Switches between Sem Pelotine (R$120) and Com Pelotine (R$125 — 4% surcharge rounded up to nearest R$0,25)
+- Switches between Sem Pelotine (R$130) and Com Pelotine (R$135, the catalog's own price, set as `priceWithPelotine` on the 100-unit tier; the 4% rounded-up surcharge is only the fallback when a tier has no `priceWithPelotine`)
 - Switching to 50 units hides the toggle and resets to sem pelotine
 
 **Tier prices per category:**
 | Category | Per unit | 50un | 100un |
 |----------|----------|------|-------|
-| Salgados Tradicionais | R$1,35 | R$67,50 | R$120 (sem) / R$125 (com) |
-| Salgados Especiais | R$1,50 | R$75,00 | R$135,00 |
-| Salgados Diferenciados | R$1,90 | R$95,00 | R$160,00 |
-| Doces Tradicionais | R$1,50 | R$75,00 | R$120,00 |
+| Salgados Tradicionais | R$1,40 | R$70,00 | R$130 (sem) / R$135 (com) |
+| Salgados Especiais | R$1,55 | R$77,50 | R$145,00 |
+| Salgados Diferenciados | R$2,10 | R$105,00 | R$175,00 |
+| Doces Tradicionais | R$1,60 | R$80,00 | R$130,00 |
 
 ---
 
@@ -146,10 +146,10 @@ Pelotine is a chocolate coating applied to salgados and doces. The `pelotine` fi
 - **Salgados Especiais:** all items `com-only`
 - **Salgados Diferenciados:** all items `com-only`
 - **Doces Tradicionais:** all items `com-only`
-- **Kits 1/2/3:** `sem-com` toggle (sem = R$120, com = R$125)
+- **Kits 1/2/3:** `sem-com` toggle (sem = R$130, com = R$135)
 - **Kit Vegetariano:** `com-only` (always R$138,75)
 - **Kit Torta 1:** `com-only` (always R$167,00; was R$162,50 until 2026-12-01)
-- **Kit Torta 2:** `sem-com` (sem = R$300, com = R$305)
+- **Kit Torta 2:** `sem-com` (sem = R$315, com = R$320)
 
 ---
 
@@ -212,7 +212,7 @@ Both exist as separate items in Salgados Tradicionais. "Cachorrinho de Meta" was
 Belong in **Salgados Especiais** under "Especialidades" subcategory, per-unit only. Not in Salgados Lanche.
 
 ### Risoles Pricing
-All Risoles use standard Salgados Tradicionais pricing (R$1,35/un · R$67,50/50un · R$120/100un). A separate RISOLES_BULK at R$1,25 was incorrect and removed.
+All Risoles use standard Salgados Tradicionais pricing (R$1,40/un · R$70/50un · R$130/100un). A separate RISOLES_BULK at R$1,25 was incorrect and removed.
 
 ### Salgados Tradicionais — Fritos Order
 Confirmed order: Risoles de Presunto e Queijo → Enroladinho de Salsicha → Bolinha de Queijo → Croquete de Frango com Requeijão → Croquete de Carne com Requeijão.
@@ -246,14 +246,16 @@ Fillings: Branquinho e Brigadeiro, Marta Rocha.
 
 ## Pricing Confirmations
 
+Re-read from the Nedel WhatsApp catalog on 2026-12-01 (every product image). Prices before that date were lower; see git history.
+
 | Item | Price |
 |------|-------|
-| Kit Salgado 1 / 2 / 3 — sem pelotine | R$120,00 (100 un) |
-| Kit Salgado 1 / 2 / 3 — com pelotine | R$125,00 (100 un) |
-| Kit Salgado Vegetariano — com pelotine | R$138,75 (100 un) |
+| Kit Salgado 1 / 2 / 3 — sem pelotine | R$130,00 (100 un) |
+| Kit Salgado 1 / 2 / 3 — com pelotine | R$135,00 (100 un; catalog shows sem only, com follows the salgados +R$5) |
+| Kit Salgado Vegetariano — com pelotine | R$138,75 (100 un; NOT in the 2026-12-01 catalog, price unconfirmed) |
 | Kit Torta 1 — com pelotine | R$167,00 (was R$162,50 until 2026-12-01) |
-| Kit Torta 2 — sem pelotine | R$300,00 |
-| Kit Torta 2 — com pelotine | R$305,00 |
+| Kit Torta 2 — sem pelotine | R$315,00 |
+| Kit Torta 2 — com pelotine | R$320,00 (catalog shows R$315 only; +R$5 as before, unconfirmed) |
 | Salgados Lanche (all except pizza) | R$12,00/un |
 | Pizza Brotinho | R$15,00/un |
 | Doces Gourmet | R$2,50/un |
@@ -262,8 +264,10 @@ Fillings: Branquinho e Brigadeiro, Marta Rocha.
 | Mini Quindim | R$2,00/un |
 | Bolos Tradicionais (all 7) | R$29,90 / 10 fatias |
 | Bolos Caseiros Especiais (all 4) | R$34,90 / 10 fatias |
-| Quiches | R$70,00 / 15 fatias |
-| Torta Fria (all flavors) | R$85,00/un |
+| Quiches (6 flavors) | R$95,00 / 15 fatias |
+| Torta Fria (all flavors) | R$95,00/un |
+| Mini Cachorro Quente | R$2,75/un |
+| Mini Hambúrguer | R$3,00/un |
 
 ---
 
