@@ -631,7 +631,7 @@ export const categories: Category[] = [
       // Outros
       {
         id: 'michel-tele',
-        name: 'Michel Telô',
+        name: 'Michel Teló',
         type: 'bulk',
         subcategory: 'Especiais',
         pelotine: 'com-only',

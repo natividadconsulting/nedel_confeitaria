@@ -8,3 +8,5 @@ Open questions for Roseli / Thaisa from the 2026-12-01 catalog re-read (`/nedel-
 - [ ] **Doces Gourmet (R$2,50, 5 flavors):** in the July catalog, not in the current one. Still sold?
 - [ ] **Kibe Tradicional** and **Croquete de Frango com Requeijão:** on the site, not in the current catalog (it shows only Kibe com Requeijão and Croquete de Carne com Requeijão). Still sold?
 - [ ] **Empadinha Francesa:** catalog (July and now) says "de frango com tomate seco"; the site says "de Frango com Legumes". Which is right?
+- [ ] **Cheesecake:** catalog says "4 sabores"; the site offers 3 (Ninho, Nutella, Doce de Leite). What's the 4th?
+- [ ] **Torta Sedução:** the catalog's "Recheio de torta" list puts it with the tradicionais, but "TORTAS ESPECIAIS" lists it too (site: Especiais, at Especiais prices). Confirm which price applies.
