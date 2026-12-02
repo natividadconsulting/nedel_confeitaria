@@ -46,6 +46,11 @@ window.__open=async(name,idx=0)=>{__hide();if([...document.querySelectorAll('spa
 1. Compare the table against `src/data/menu.ts`: the shared tiers at the top (`SALGADOS_TRAD_BULK`,
    `SALGADOS_ESP_BULK`, `SALGADOS_DIF_BULK`, `DOCES_TRAD_BULK`, tortas sizes), the kits, Torta Fria, Quiches,
    per-unit items (`unitPrice`), and kit descriptions.
+   Then compare **items**, not just prices: dump the site's item list with
+   `npx --yes tsx -e 'import {categories} from "./src/data/menu.ts"; for (const c of categories){console.log("## "+c.name); for (const p of c.products) console.log("- "+p.name, p.flavors??"", p.fillings??"", p.description??"")}'`
+   and check, category by category, every item name and spelling, flavor list, filling list and kit composition
+   against the catalog images (Bolos are photos with captions; a price written on a photo can be a known exception).
+   Note what is on the site but missing from the catalog, and the reverse.
 2. Before changing a value, check that it wasn't a deliberate exception. Read `PROJECT_NOTES.md` ("Menu Data
    Confirmations", "Pelotine Rules", "Pricing Confirmations"), the project memory in
    `~/.claude-jonas/projects/-Users-jonas-nc-dev-clients-nedel-confeitaria/memory/`, and
