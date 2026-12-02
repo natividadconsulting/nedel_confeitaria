@@ -258,7 +258,7 @@ Re-read from the Nedel WhatsApp catalog on 2026-12-01 (every product image). Pri
 | Kit Torta 2 — com pelotine | R$320,00 (catalog shows R$315 only; +R$5 as before, unconfirmed) |
 | Salgados Lanche (all except pizza) | R$12,00/un |
 | Pizza Brotinho | R$15,00/un |
-| Doces Gourmet | R$2,50/un |
+| Doces Gourmet | R$2,50/un (not in the catalog; confirmed by Roseli 2026-12-01) |
 | Doces Especiais (panelinhas, trufas, etc.) | R$3,00/un |
 | Mini Cupcake | R$4,50/un |
 | Mini Quindim | R$2,00/un |
