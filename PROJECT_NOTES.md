@@ -184,6 +184,8 @@ Fields collected at checkout:
 
 **Vercel Analytics:** Enabled. `@vercel/analytics` installed, `<Analytics />` added to `layout.tsx`. Data appears in the Vercel dashboard → Analytics tab.
 
+**Order funnel (added 2026-12-04):** the checkout sends two virtual page views with `pageview()` from `@vercel/analytics` (free on Hobby; custom events would need Pro), so the dashboard's Pages panel shows a funnel: `/checkout` (opened the form) → `/checkout/confirmado` (pressed Confirmar Pedido) → `/checkout/whatsapp` (tapped the send-to-WhatsApp button). The last step is a tap, not proof the message was sent. Each WhatsApp tap also sends the customer back to `/` after 1 s, which adds one visit to `/`. Baseline before the funnel (Nov 4 to Dec 4): 124 visitors, 31 reached `/checkout`, 80% from Instagram.
+
 **Vercel Hobby Plan note:** All pages are fully static (no serverless functions). The only limit at risk is 100 GB bandwidth/month. When product photos are added: compress to <100 KB each, consider Cloudflare CDN to avoid hitting bandwidth cap.
 
 ---

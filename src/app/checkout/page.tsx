@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
+import { pageview } from '@vercel/analytics'
 import { useCart } from '@/context/CartContext'
 import { CheckoutData } from '@/types'
 
@@ -175,7 +176,11 @@ export default function CheckoutPage() {
             href={order.waUrl}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => { clearCart(); setTimeout(() => router.push('/'), 1000) }}
+            onClick={() => {
+              // Funnel step 3: tapped the WhatsApp button (not proof the message was sent)
+              pageview({ route: '/checkout/whatsapp', path: '/checkout/whatsapp' })
+              clearCart(); setTimeout(() => router.push('/'), 1000)
+            }}
             className="w-full flex items-center justify-center gap-3 bg-green-500 hover:bg-green-600 text-white font-bold py-5 rounded-2xl text-lg transition-colors shadow-lg"
           >
             <svg className="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
@@ -400,6 +405,8 @@ export default function CheckoutPage() {
             onClick={() => {
                 const msg = buildWhatsAppMessage(items, total, form)
                 setOrder({ waUrl: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, total })
+                // Funnel step 2 (free on Hobby: counted as a page in Vercel Analytics)
+                pageview({ route: '/checkout/confirmado', path: '/checkout/confirmado' })
               }}
             disabled={!isValid}
             className="w-full bg-amber-600 hover:bg-amber-700 disabled:bg-stone-300 disabled:cursor-not-allowed text-white font-bold py-4 rounded-2xl text-base transition-colors flex items-center justify-between px-5"
