@@ -208,7 +208,8 @@ Fields collected at checkout:
 - No product photos for now (Thai, 2026-12-17).
 - Sunday (Jonas, 2026-12-17): the shop itself is closed; only encomendas / online orders run on Sunday (pickup 6:30-9:00 AM per Thai).
 - CONFLICT to settle with Roseli (2026-12-17): the Nedel WhatsApp Business profile (read 2026-12-17) lists Mon 9:00 AM-7:00 PM, Tue-Fri 6:30 AM-7:00 PM, Sat 6:30 AM-5:00 PM, Sun Closed. Thai's memory: Mon-Sat 6:30 AM-7:00 PM. Monday opening and Saturday closing differ; don't enforce times on the site until one is confirmed.
-- Settled 2026-12-17 (Jonas): Saturday = 6:30 AM-5:00 PM (the WhatsApp profile is right). Sunday: store closed, online orders still allowed (pickup 6:30-9:00 AM per Thai). Still open: Monday opening, 6:30 AM (Thai) or 9:00 AM (WhatsApp profile).
+- Settled 2026-12-17 (Jonas): Saturday = 6:30 AM-5:00 PM (the WhatsApp profile is right). Sunday: store closed, online orders still allowed (pickup 6:30-9:00 AM per Thai). Monday (Jonas, same day): 6:30 AM-7:00 PM; the WhatsApp profile's 9:00 AM is wrong (Roseli may want to fix it in WhatsApp Business).
+- FINAL hours (2026-12-17): Mon-Fri 6:30 AM-7:00 PM; Sat 6:30 AM-5:00 PM; Sun store closed, online orders only, pickup 6:30-9:00 AM. Same-day orders OK.
 - Still to ask Roseli: last day for Christmas orders and whether Kit de Natal runs to New Year (board #279.6); roughly how many orders came in through the site in December.
 
 ## Menu Data Confirmations
