@@ -206,6 +206,8 @@ Fields collected at checkout:
 - Same-day orders are fine (no minimum lead time).
 - Pickup hours: Monday to Saturday 6:30 AM to 7:00 PM; Sunday 6:30 AM to 9:00 AM. (Thai said "6:30 AM & 7:00 PM"; read as a range, confirm if the site starts enforcing it.)
 - No product photos for now (Thai, 2026-12-17).
+- Sunday (Jonas, 2026-12-17): the shop itself is closed; only encomendas / online orders run on Sunday (pickup 6:30-9:00 AM per Thai).
+- CONFLICT to settle with Roseli (2026-12-17): the Nedel WhatsApp Business profile (read 2026-12-17) lists Mon 9:00 AM-7:00 PM, Tue-Fri 6:30 AM-7:00 PM, Sat 6:30 AM-5:00 PM, Sun Closed. Thai's memory: Mon-Sat 6:30 AM-7:00 PM. Monday opening and Saturday closing differ; don't enforce times on the site until one is confirmed.
 - Still to ask Roseli: last day for Christmas orders and whether Kit de Natal runs to New Year (board #279.6); roughly how many orders came in through the site in December.
 
 ## Menu Data Confirmations
