@@ -62,8 +62,29 @@ function tips(s: Summary): ['good' | 'fix' | 'info', string][] {
   for (const p of s.lookedNotBought.slice(0, 3)) out.push(['fix', `${p.n}: aberto ${p.views} vezes, colocado no carrinho só ${p.adds}. Vale rever a descrição ou o preço.`])
   if (s.box.looseQty > 0 || s.box.boxQty > 0) out.push(['info', `Montar Sua Caixa: ${s.box.boxQty} caixa(s) pedida(s); ${s.box.looseQty} salgados/doces pedidos avulsos.`])
   if (s.lead.n) out.push(['info', `Antecedência: metade dos pedidos é para até ${s.lead.median} dia(s) depois do pedido.`])
+  const m = s.meta
+  if (m?.ads && m.ads.spend > 0) out.push([k.orders ? 'info' : 'fix', k.orders
+    ? `Anúncios: ${brl(m.ads.spend)} gastos no período, cerca de ${brl(m.ads.spend / k.orders)} por pedido do site.`
+    : `Anúncios: ${brl(m.ads.spend)} gastos e nenhum pedido pelo site no período.`])
+  if (m?.wa && codes(s).length) {
+    const got = codes(s).filter((c: string) => m.wa.codesArrived.includes(c)).length
+    out.push([got / codes(s).length >= 0.7 ? 'good' : 'fix', `${got} de ${codes(s).length} pedidos feitos no site chegaram de fato no WhatsApp.`])
+  }
   if (k.orders >= 3) out.push(['info', `Dia em que mais chegam pedidos: ${DOW[s.orderDow.indexOf(Math.max(...s.orderDow))]}.`])
   return out
+}
+
+const codes = (s: Summary): string[] => (s.recent || []).map((o: any) => o.code).filter(Boolean)
+const PART: Record<string, string> = { instagram: 'Instagram', facebook: 'Facebook', anuncios: 'Anúncios', whatsapp: 'WhatsApp' }
+
+function Stat({ label, value, sub }: { label: string; value: string; sub?: string }) {
+  return (
+    <div className="bg-stone-50 rounded-xl p-3 min-w-0">
+      <p className="text-xs text-stone-500">{label}</p>
+      <p className="text-lg font-bold text-amber-900 mt-0.5">{value}</p>
+      {sub && <p className="text-[11px] text-stone-500">{sub}</p>}
+    </div>
+  )
 }
 
 const TIP_STYLE = { good: 'bg-green-50', fix: 'bg-amber-50 border border-amber-100', info: 'bg-stone-50' }
@@ -165,6 +186,60 @@ export default function Painel() {
               ) : <Note>Ainda poucos dados. Os destaques aparecem conforme os pedidos chegam.</Note>}
             </section>
 
+            {s.meta && (s.meta.ig || s.meta.ads || s.meta.wa || s.meta.page) && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 mb-3.5">
+                {s.meta.ig && (
+                  <Card title="📸 Instagram">
+                    <div className="grid grid-cols-2 gap-2">
+                      <Stat label="Pessoas alcançadas" value={s.meta.ig.reach.toLocaleString('pt-BR')} />
+                      <Stat label="Visitas ao perfil" value={s.meta.ig.profileViews.toLocaleString('pt-BR')} />
+                      <Stat label="Toques no link do site" value={s.meta.ig.websiteClicks.toLocaleString('pt-BR')} sub={`site recebeu ${s.bySrc.instagram?.visits ?? 0} visitas do Instagram`} />
+                      <Stat label="Seguidores" value={s.meta.ig.followers?.toLocaleString('pt-BR') ?? '—'} sub={s.meta.ig.followerGain != null ? `${s.meta.ig.followerGain >= 0 ? '+' : ''}${s.meta.ig.followerGain} no período` : undefined} />
+                    </div>
+                    {s.meta.ig.perDay.length > 1 && (() => { const mx = Math.max(1, ...s.meta.ig.perDay.map((d: any) => d.reach)); return (
+                      <div className="flex items-end gap-[3px] h-16 border-b border-stone-200 mt-3" title="Alcance por dia">
+                        {s.meta.ig.perDay.map((d: any) => <div key={d.day} title={`${d.day}: ${d.reach}`} className="flex-1 rounded-t bg-amber-200" style={{ height: `${Math.max(3, (d.reach / mx) * 100)}%` }} />)}
+                      </div>) })()}
+                    <Note>Alcance por dia no período. Fonte: Instagram (Meta).</Note>
+                  </Card>
+                )}
+                {(s.meta.ads || s.meta.page) && (
+                  <Card title="📣 Anúncios e Facebook">
+                    {s.meta.ads ? (
+                      <div className="grid grid-cols-2 gap-2">
+                        <Stat label="Gasto em anúncios" value={brl(s.meta.ads.spend)} />
+                        <Stat label="Custo por pedido do site" value={k.orders && s.meta.ads.spend ? brl(s.meta.ads.spend / k.orders) : '—'} />
+                        <Stat label="Cliques no link" value={s.meta.ads.linkClicks.toLocaleString('pt-BR')} />
+                        <Stat label="Vezes que o anúncio apareceu" value={s.meta.ads.impressions.toLocaleString('pt-BR')} />
+                      </div>
+                    ) : <Note>Sem anúncios no período.</Note>}
+                    {s.meta.page && <Note>Facebook: {s.meta.page.views.toLocaleString('pt-BR')} visitas à página, {s.meta.page.follows.toLocaleString('pt-BR')} novos seguidores.</Note>}
+                  </Card>
+                )}
+                {s.meta.wa && (
+                  <Card title="💬 WhatsApp">
+                    <div className="grid grid-cols-3 gap-2">
+                      <Stat label="Pedidos do site que chegaram" value={`${codes(s).filter((c: string) => s.meta.wa.codesArrived.includes(c)).length} de ${codes(s).length}`} />
+                      <Stat label="Mensagens recebidas" value={s.meta.wa.received.toLocaleString('pt-BR')} />
+                      <Stat label="Respostas enviadas" value={s.meta.wa.replies.toLocaleString('pt-BR')} />
+                    </div>
+                    <Note>Cada pedido do site leva um código (ex.: N-4K2P) na mensagem. Assim sabemos quais chegaram de verdade. Só contamos códigos e horários: nenhuma conversa é guardada.</Note>
+                  </Card>
+                )}
+                {s.meta.media.length > 0 && (
+                  <Card title="🖼️ Últimos posts">
+                    {s.meta.media.map((p: any, i: number) => (
+                      <a key={i} href={p.permalink} target="_blank" rel="noopener noreferrer" className="flex gap-3 py-2 border-t border-stone-100 first:border-t-0 text-sm hover:bg-amber-50/50 rounded-lg">
+                        {p.thumb && p.thumb.startsWith('https:') ? <img src={p.thumb} alt="" className="w-11 h-11 rounded-lg object-cover shrink-0" /> : <span className="w-11 h-11 rounded-lg bg-amber-100 shrink-0 flex items-center justify-center">📷</span>}
+                        <span className="min-w-0 flex-1"><span className="block text-stone-800 truncate">{p.caption || 'Post'}</span>
+                          <span className="text-xs text-stone-500">❤️ {p.likes} · 💬 {p.comments} · {new Date(p.at).toLocaleDateString('pt-BR')}</span></span>
+                      </a>
+                    ))}
+                  </Card>
+                )}
+              </div>
+            )}
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
               <Card title="🛒 Do site ao WhatsApp">
                 <Bars rows={s.funnel.map((f: any) => [f.label, f.n])} />
@@ -247,6 +322,10 @@ export default function Painel() {
                     <span className="font-bold text-amber-800">{brl(o.v)}</span>{' '}
                     <span className="text-xs text-stone-500">{new Date(o.at).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}</span>
                     <span className="ml-1.5 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">{o.del === 'entrega' ? 'Entrega' : 'Retirada'}</span>
+                    {o.code && <span className="ml-1.5 text-[11px] text-stone-500">{o.code}</span>}
+                    {o.code && s.meta?.wa && (s.meta.wa.codesArrived.includes(o.code)
+                      ? <span className="ml-1.5 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-green-50 text-green-700">chegou no WhatsApp</span>
+                      : <span className="ml-1.5 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-stone-100 text-stone-500">não chegou</span>)}
                     <p className="text-xs text-stone-500 mt-1">{o.items.join(' · ')}</p>
                   </div>
                 )) : <Note>Nenhum ainda</Note>}
@@ -256,6 +335,14 @@ export default function Painel() {
         )}
 
         <footer className="text-center text-xs text-stone-400 mt-6 space-y-2">
+          {s?.meta && (
+            <p className="flex flex-wrap justify-center gap-1.5">
+              {['instagram', 'facebook', 'anuncios', 'whatsapp'].map(part => {
+                const st = s.meta.status.find((x: any) => x.part === part) || (part === 'whatsapp' && s.meta.wa ? { ok: true } : null)
+                return <span key={part} title={st?.msg || ''} className={`px-2 py-0.5 rounded-full ${st?.ok ? 'bg-green-50 text-green-700' : 'bg-stone-100 text-stone-500'}`}>{PART[part]} {st?.ok ? '✓' : '· não conectado'}</span>
+              })}
+            </p>
+          )}
           {s?.firstEvent && <p>Dados desde {new Date(s.firstEvent).toLocaleDateString('pt-BR')}. Sem nomes, telefones ou endereços: só produtos, valores e escolhas.</p>}
           <button onClick={logout} className="underline underline-offset-2 hover:text-stone-600 py-2">Sair</button>
         </footer>

@@ -24,9 +24,16 @@ function itemLabel(item: ReturnType<typeof useCart>['items'][0]) {
   return parts.filter(Boolean).join(' · ')
 }
 
-function buildWhatsAppMessage(items: ReturnType<typeof useCart>['items'], total: number, data: CheckoutData): string {
+// Short order code in the WhatsApp message (2026-12-29): lets the Painel match the message that arrives at Nedel's
+// WhatsApp to the order made on the site. No look-alike letters (0/O, 1/I/L).
+function orderCode(): string {
+  const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'
+  return 'N-' + Array.from({ length: 4 }, () => A[Math.floor(Math.random() * A.length)]).join('')
+}
+
+function buildWhatsAppMessage(items: ReturnType<typeof useCart>['items'], total: number, data: CheckoutData, code: string): string {
   const lines: string[] = [
-    '🎂 *Pedido - Confeitaria Nedel*',
+    `🎂 *Pedido ${code} - Confeitaria Nedel*`,
     '',
     `👤 *Nome:* ${data.name}`,
     `📞 *Telefone:* ${data.phone}`,
@@ -107,7 +114,7 @@ export default function CheckoutPage() {
     preferredDate: '',
     preferredTime: '',
   })
-  const [order, setOrder] = useState<{ waUrl: string; total: number } | null>(null)
+  const [order, setOrder] = useState<{ waUrl: string; total: number; code: string } | null>(null)
   const [copied, setCopied] = useState(false)
 
   async function copyPix() {
@@ -186,7 +193,7 @@ export default function CheckoutPage() {
               const want = form.preferredDate ? new Date(form.preferredDate + 'T12:00:00') : null
               const today = new Date(); today.setHours(12, 0, 0, 0)
               track('order', {
-                v: order.total, del: form.deliveryType, pay: form.paymentMethod,
+                v: order.total, code: order.code, del: form.deliveryType, pay: form.paymentMethod,
                 lead: want ? Math.round((want.getTime() - today.getTime()) / 86400000) : undefined,
                 dow: want ? want.getDay() : undefined,
                 hr: form.preferredTime ? Number(form.preferredTime.slice(0, 2)) : undefined,
@@ -423,8 +430,9 @@ export default function CheckoutPage() {
         <div className="max-w-xl mx-auto">
           <button
             onClick={() => {
-                const msg = buildWhatsAppMessage(items, total, form)
-                setOrder({ waUrl: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, total })
+                const code = orderCode()
+                const msg = buildWhatsAppMessage(items, total, form, code)
+                setOrder({ waUrl: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, total, code })
                 // Funnel step 2 (free on Hobby: counted as a page in Vercel Analytics)
                 pageview({ route: '/checkout/confirmado', path: '/checkout/confirmado' })
                 track('confirm', { v: total })

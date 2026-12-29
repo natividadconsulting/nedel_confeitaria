@@ -38,6 +38,7 @@ function clean(raw, now = new Date()) {
     if (e.v === undefined) return null;
   } else if (t === 'order') {
     e.v = num(raw.v, 0, 100000);
+    e.code = typeof raw.code === 'string' && /^N-[A-Z0-9]{4}$/.test(raw.code) ? raw.code : undefined;
     e.del = raw.del === 'entrega' ? 'entrega' : 'retirada';
     e.pay = ['pix', 'cartao-retirada', 'cartao-entrega'].includes(raw.pay) ? raw.pay : undefined;
     e.lead = num(raw.lead, 0, 365);
@@ -146,7 +147,7 @@ function summarize(events, { days = 30, now = new Date() } = {}) {
     orderDow, orderHour, visitHour, wantDow, perDay: daysList,
     lead: { median: leads.length ? leads[Math.floor(leads.length / 2)] : null, sameOrNext: leads.filter(v => v <= 1).length, n: leads.length },
     delivery, pay,
-    recent: [...orders].sort((a, b) => (a.at < b.at ? 1 : -1)).slice(0, 15).map(o => ({ at: o.at, v: o.v, del: o.del, items: o.items.map(i => `${i.q}× ${i.n || i.p}`) })),
+    recent: [...orders].sort((a, b) => (a.at < b.at ? 1 : -1)).slice(0, 15).map(o => ({ at: o.at, v: o.v, del: o.del, code: o.code, items: o.items.map(i => `${i.q}× ${i.n || i.p}`) })),
   };
 }
 
