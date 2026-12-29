@@ -89,3 +89,9 @@ Vercel MCP configured at user level (`~/.claude-jonas/.claude.json`, transport: 
 - Order management dashboard for the business owner
 - Delivery fee calculation
 - Product photos
+
+## One look for every Nedel tool (Jonas, 2026-12-29)
+
+Anything built for Nedel (this site, the Nedel Insights dashboard in `nl_dev/infra/nedel-insights/`, future pages)
+uses this site's look: cream `#FDF8F0` background, white rounded cards, amber-600 `#d97706` buttons and accents,
+amber-900 titles, stone text, Geist font, the Nedel logo, Portuguese text. Not the jonasnatividad.xyz dark theme.
