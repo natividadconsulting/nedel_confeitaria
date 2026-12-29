@@ -36,7 +36,7 @@ Six product types defined in `src/types/index.ts`. The `type` field on each prod
 | Type | Modal shows | Example |
 |------|-------------|---------|
 | `simple` | Price + qty stepper | Torta Fria, Quiches, Bolos |
-| `kit` | Description + fixed price + qty stepper | Kit de Natal (seasonal), Kit Salgado 1, 2, 3, Vegetariano |
+| `kit` | Description + fixed price + qty stepper | Kit Salgado 1, 2, 3, Vegetariano |
 | `kit-with-cake` | Description + filling picker + price | Kit Torta 1, Kit Torta 2 |
 | `cake` | Grouped size grid + optional filling/flavor picker | All Tortas |
 | `bulk` | Tier selector (per unit / 50un / 100un) + optional qty stepper + optional pelotine toggle | All Salgados bulk, Doces Tradicionais |
@@ -334,3 +334,9 @@ Added 2026-12-01 (Jonas). Possible next things we could build for Nedel; nothing
   sinal and status), so phone, WhatsApp and site orders land in one list for Roseli.
 - **Before building:** ask Roseli and Thaisa which questions and orders take the most staff time (and how many calls
   and chats a day), and get Jonas's OK before any paid API (WhatsApp Platform, voice, model calls).
+
+## 2026-12-29 changes (Roseli, voice note with Thai)
+- No same-day orders: checkout's earliest date is tomorrow (any time of day); note under the date field.
+- Everything "Natal" removed: Kit de Natal deleted (it was the same as Kit Torta 2 with pelotine, R$320).
+- Kits named by people served (1 cento = 10 pessoas, meio cento = 5): Kit Torta 1 -> Kit Festa para 5 pessoas, Kit Torta 2 -> Kit Festa para 10 pessoas; Kit Salgado 1/2/3 + Vegetariano show "100 unidades · serve 10 pessoas". Ids unchanged.
+- Instagram orders: Roseli says they come through fine.

@@ -206,13 +206,15 @@ export default function CheckoutPage() {
   const phoneDigits = form.phone.replace(/\D/g, '')
   const phoneOk = phoneDigits.length >= 10 && phoneDigits.length <= 13
   const now = new Date()
-  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
-  const dateOk = !!form.preferredDate && form.preferredDate >= today
+  // No same-day orders (Roseli, 2026-12-29): the earliest date is tomorrow
+  const tomorrowDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1)
+  const tomorrow = `${tomorrowDate.getFullYear()}-${String(tomorrowDate.getMonth() + 1).padStart(2, '0')}-${String(tomorrowDate.getDate()).padStart(2, '0')}`
+  const dateOk = !!form.preferredDate && form.preferredDate >= tomorrow
   // Tell the customer exactly what is still missing
   const missing = [
     !form.name.trim() && 'nome',
     !phoneOk && (form.phone.trim() ? 'WhatsApp com DDD' : 'WhatsApp'),
-    !form.preferredDate ? 'data' : !dateOk && 'uma data a partir de hoje',
+    !form.preferredDate ? 'data' : !dateOk && 'uma data a partir de amanhã',
     !form.preferredTime && 'horário',
     form.deliveryType === 'entrega' && !form.address?.trim() && 'endereço',
   ].filter(Boolean) as string[]
@@ -311,7 +313,7 @@ export default function CheckoutPage() {
             <div className="flex flex-col gap-2">
               <input
                 type="date"
-                min={today}
+                min={tomorrow}
                 value={form.preferredDate}
                 onChange={e => setForm(f => ({ ...f, preferredDate: e.target.value }))}
                 className="w-full border-2 border-stone-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-amber-400"
@@ -323,6 +325,7 @@ export default function CheckoutPage() {
                 className="w-full border-2 border-stone-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-amber-400"
               />
             </div>
+            <p className="text-xs text-stone-500 mt-1">Encomendas a partir do dia seguinte.</p>
           </div>
         </div>
 

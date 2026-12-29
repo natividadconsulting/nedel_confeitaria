@@ -55,7 +55,7 @@ No backend. No database. No external payment API. Everything is client-side; che
 
 ### Menu categories (14 total in `src/data/menu.ts`)
 
-- **Kits** — fixed combos (Kit de Natal while it's in season, Kit Salgado 1/2/3, Kit Vegetariano, Kit Torta 1/2)
+- **Kits** — fixed combos (Kit Salgado 1/2/3, Kit Vegetariano: 100 each, "serve 10 pessoas"; Kit Festa para 5 / para 10 pessoas = the two kits with torta, ids kit1-com-torta / kit2-com-torta)
 - **Tortas Tradicionais** — 8 sizes × 16 recheios
 - **Tortas Especiais** — 8 sizes × 6 sabores (pricier tier)
 - **Tortas Sobremesa** — 3 sizes × 7 sabores (cheesecake, banoffe, red velvet, etc.)
