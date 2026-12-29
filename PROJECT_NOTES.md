@@ -203,13 +203,13 @@ Fields collected at checkout:
 
 ## Store Hours and Lead Time (Thai, from memory, 2026-12-17)
 
-- Same-day orders are fine (no minimum lead time).
+- ~~Same-day orders are fine (no minimum lead time).~~ Superseded 2026-12-29: Roseli wants no same-day orders; checkout's earliest date is tomorrow.
 - Pickup hours: Monday to Saturday 6:30 AM to 7:00 PM; Sunday 6:30 AM to 9:00 AM. (Thai said "6:30 AM & 7:00 PM"; read as a range, confirm if the site starts enforcing it.)
 - No product photos for now (Thai, 2026-12-17).
 - Sunday (Jonas, 2026-12-17): the shop itself is closed; only encomendas / online orders run on Sunday (pickup 6:30-9:00 AM per Thai).
 - CONFLICT to settle with Roseli (2026-12-17): the Nedel WhatsApp Business profile (read 2026-12-17) lists Mon 9:00 AM-7:00 PM, Tue-Fri 6:30 AM-7:00 PM, Sat 6:30 AM-5:00 PM, Sun Closed. Thai's memory: Mon-Sat 6:30 AM-7:00 PM. Monday opening and Saturday closing differ; don't enforce times on the site until one is confirmed.
 - Settled 2026-12-17 (Jonas): Saturday = 6:30 AM-5:00 PM (the WhatsApp profile is right). Sunday: store closed, online orders still allowed (pickup 6:30-9:00 AM per Thai). Monday (Jonas, same day): 6:30 AM-7:00 PM; the WhatsApp profile's 9:00 AM is wrong (Roseli may want to fix it in WhatsApp Business).
-- FINAL hours (2026-12-17): Mon-Fri 6:30 AM-7:00 PM; Sat 6:30 AM-5:00 PM; Sun store closed, online orders only, pickup 6:30-9:00 AM. Same-day orders OK.
+- FINAL hours (2026-12-17): Mon-Fri 6:30 AM-7:00 PM; Sat 6:30 AM-5:00 PM; Sun store closed, online orders only, pickup 6:30-9:00 AM. ~~Same-day orders OK.~~ No same-day orders since 2026-12-29 (earliest date = tomorrow).
 - ~~Still to ask Roseli: whether Kit de Natal runs to New Year (board #279.6)~~ answered 2026-12-29: remove everything Natal. Still to ask: roughly how many orders came in through the site in December.
 
 ## Menu Data Confirmations
