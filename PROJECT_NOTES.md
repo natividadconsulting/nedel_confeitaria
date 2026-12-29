@@ -37,7 +37,7 @@ Six product types defined in `src/types/index.ts`. The `type` field on each prod
 |------|-------------|---------|
 | `simple` | Price + qty stepper | Torta Fria, Quiches, Bolos |
 | `kit` | Description + fixed price + qty stepper | Kit Salgado 1, 2, 3, Vegetariano |
-| `kit-with-cake` | Description + filling picker + price | Kit Torta 1, Kit Torta 2 |
+| `kit-with-cake` | Description + filling picker + price | Kit Torta 1, Kit Torta 2 (on the site since 2026-12-29: Kit Festa para 5 / para 10 pessoas) |
 | `cake` | Grouped size grid + optional filling/flavor picker | All Tortas |
 | `bulk` | Tier selector (per unit / 50un / 100un) + optional qty stepper + optional pelotine toggle | All Salgados bulk, Doces Tradicionais |
 | `per-unit` | Unit price + qty stepper + optional flavor picker | Doces Especiais, Salgados Lanche, Salgados Especiais (Especialidades) |
@@ -148,7 +148,7 @@ Pelotine is a chocolate coating applied to salgados and doces. The `pelotine` fi
 - **Doces Tradicionais:** all items `com-only`
 - **Kits 1/2/3:** `sem-com` toggle (sem = R$130, com = R$135)
 - **Kit Vegetariano:** `com-only` (always R$143,75)
-- **Kit de Natal:** no pelotine choice (catalog doesn't offer one), R$320
+- ~~**Kit de Natal:** no pelotine choice, R$320~~ (removed 2026-12-29)
 - **Kit Torta 1:** `com-only` (always R$167,00; was R$162,50 until 2026-12-01)
 - **Kit Torta 2:** `sem-com` (sem = R$315, com = R$320)
 
@@ -210,7 +210,7 @@ Fields collected at checkout:
 - CONFLICT to settle with Roseli (2026-12-17): the Nedel WhatsApp Business profile (read 2026-12-17) lists Mon 9:00 AM-7:00 PM, Tue-Fri 6:30 AM-7:00 PM, Sat 6:30 AM-5:00 PM, Sun Closed. Thai's memory: Mon-Sat 6:30 AM-7:00 PM. Monday opening and Saturday closing differ; don't enforce times on the site until one is confirmed.
 - Settled 2026-12-17 (Jonas): Saturday = 6:30 AM-5:00 PM (the WhatsApp profile is right). Sunday: store closed, online orders still allowed (pickup 6:30-9:00 AM per Thai). Monday (Jonas, same day): 6:30 AM-7:00 PM; the WhatsApp profile's 9:00 AM is wrong (Roseli may want to fix it in WhatsApp Business).
 - FINAL hours (2026-12-17): Mon-Fri 6:30 AM-7:00 PM; Sat 6:30 AM-5:00 PM; Sun store closed, online orders only, pickup 6:30-9:00 AM. Same-day orders OK.
-- Still to ask Roseli: last day for Christmas orders and whether Kit de Natal runs to New Year (board #279.6); roughly how many orders came in through the site in December.
+- ~~Still to ask Roseli: whether Kit de Natal runs to New Year (board #279.6)~~ answered 2026-12-29: remove everything Natal. Still to ask: roughly how many orders came in through the site in December.
 
 ## Menu Data Confirmations
 
@@ -268,7 +268,6 @@ Re-read from the Nedel WhatsApp catalog on 2026-12-01 (every product image). Pri
 | Kit Salgado 1 / 2 / 3 — sem pelotine | R$130,00 (100 un) |
 | Kit Salgado 1 / 2 / 3 — com pelotine | R$135,00 (100 un; catalog shows sem only, com follows the salgados +R$5) |
 | Kit Salgado Vegetariano — com pelotine | R$143,75 (100 un; Roseli sent the kit image 2026-12-01; was R$138,75) |
-| Kit de Natal (seasonal, Dec 2026) | R$320,00 (100 salgados + 50 doces + torta 15 fatias; fixed combo) |
 | Kit Torta 1 — com pelotine | R$167,00 (was R$162,50 until 2026-12-01) |
 | Kit Torta 2 — sem pelotine | R$315,00 |
 | Kit Torta 2 — com pelotine | R$320,00 (catalog shows R$315 only; +R$5 as before, unconfirmed) |
@@ -337,6 +336,6 @@ Added 2026-12-01 (Jonas). Possible next things we could build for Nedel; nothing
 
 ## 2026-12-29 changes (Roseli, voice note with Thai)
 - No same-day orders: checkout's earliest date is tomorrow (any time of day); note under the date field.
-- Everything "Natal" removed: Kit de Natal deleted (it was the same as Kit Torta 2 with pelotine, R$320).
-- Kits named by people served (1 cento = 10 pessoas, meio cento = 5): Kit Torta 1 -> Kit Festa para 5 pessoas, Kit Torta 2 -> Kit Festa para 10 pessoas; Kit Salgado 1/2/3 + Vegetariano show "100 unidades · serve 10 pessoas". Ids unchanged.
+- Everything "Natal" removed: Kit de Natal deleted (same contents as Kit Torta 2 and the same price as Kit Torta 2 com pelotine, R$320; Roseli: remove everything Natal).
+- Kits named by people served (1 cento = 10 pessoas, meio cento = 5): Kit Torta 1 -> Kit Festa para 5 pessoas, Kit Torta 2 -> Kit Festa para 10 pessoas; Kit Salgado 1/2/3 + Vegetariano show "100 unidades · serve 10 pessoas". Ids unchanged. The WhatsApp catalog may still say Kit Torta 1/2: map them to these site names when syncing prices.
 - Instagram orders: Roseli says they come through fine.

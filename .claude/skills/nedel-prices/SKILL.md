@@ -59,7 +59,7 @@ window.__open=async(name,idx=0)=>{__hide();if([...document.querySelectorAll('spa
    - **Pelotine:** Salgados Especiais, Diferenciados and Doces Tradicionais are `com-only` (the catalog price already
      includes it). Salgados Tradicionais 100un, Kits 1/2/3 and Kit Torta 2 have a sem/com toggle. Kit Torta 1 is
      com-only. When the catalog prints a com-pelotine price, set it as `priceWithPelotine` (the +4% formula is
-     only a fallback). Kit Torta 2 com = sem + R$5 (Roseli, July).
+     only a fallback). Kit Torta 2 com = sem + R$5 (Roseli, July). On the site (since 2026-12-29) Kit Torta 1 = "Kit Festa para 5 pessoas" and Kit Torta 2 = "Kit Festa para 10 pessoas" (ids kit1-com-torta / kit2-com-torta); there is no Kit de Natal.
    - Mini Cachorro Quente / Mini Hambúrguer sit in Salgados Especiais → Especialidades, per unit.
    - Tortas Doces = Tortas Tradicionais (no separate category).
    - The old catalog screenshots from the first build are in `menu_images/` (July 2026). Compare against them to
