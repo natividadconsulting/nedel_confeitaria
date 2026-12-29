@@ -186,6 +186,8 @@ Fields collected at checkout:
 
 **Order funnel (added 2026-12-04):** the checkout sends two virtual page views with `pageview()` from `@vercel/analytics` (free on Hobby; custom events would need Pro), so the dashboard's Pages panel shows a funnel: `/checkout` (opened the form) → `/checkout/confirmado` (pressed Confirmar Pedido) → `/checkout/whatsapp` (tapped the send-to-WhatsApp button). The last step is a tap, not proof the message was sent. Each WhatsApp tap also sends the customer back to `/` after 1 s, which adds one visit to `/`. Baseline before the funnel (Nov 4 to Dec 4): 124 visitors, 31 reached `/checkout`, 80% from Instagram.
 
+**Nedel Insights (added 2026-12-29):** private dashboard at `https://jonasnatividad.xyz/natividadconsulting/nedel/` (behind Jonas's site login; family get access in `/admin`). `src/lib/track.ts` sends anonymous steps from the live host only (visit + source, product opened, box opened, added to cart, checkout, confirm, and the full item list on the WhatsApp tap) to `jonasnatividad.xyz/nedel/collect`. No names, phones or addresses (the collector drops any field it doesn't expect). Code and details: `nl_dev/infra/nedel-insights/CLAUDE.md`. Vercel Analytics stays on for visitor counts.
+
 **Vercel Hobby Plan note:** All pages are fully static (no serverless functions). The only limit at risk is 100 GB bandwidth/month. When product photos are added: compress to <100 KB each, consider Cloudflare CDN to avoid hitting bandwidth cap.
 
 ---
