@@ -3,6 +3,7 @@
 import { createContext, useContext, useState, useCallback, useRef, useSyncExternalStore, ReactNode } from 'react'
 import { usePathname } from 'next/navigation'
 import { CartItem } from '@/types'
+import { categories } from '@/data/menu'
 
 interface CartContextType {
   items: CartItem[]
@@ -28,12 +29,24 @@ const listeners = new Set<() => void>()
 let cachedRaw: string | null = null
 let cachedItems: CartItem[] = EMPTY
 
+// A saved cart can hold a product that has since left the menu (Kit de Natal, removed 2026-12-29):
+// drop it so it can't be ordered. Kits renamed that day keep their id and show the new name.
+const productNames = new Map(categories.flatMap(c => c.products.map(p => [p.id, p.name] as const)))
+const RENAMED = new Set(['kit1-com-torta', 'kit2-com-torta'])
+// Only drop ids we removed on purpose: box items use ids like caixa-<category> that aren't menu products.
+const REMOVED = new Set(['kit-natal'])
+function keepCurrent(items: CartItem[]): CartItem[] {
+  return items
+    .filter(i => !REMOVED.has(i.productId))
+    .map(i => (RENAMED.has(i.productId) ? { ...i, name: productNames.get(i.productId)! } : i))
+}
+
 function readCart(): CartItem[] {
   let raw: string | null = null
   try { raw = localStorage.getItem(STORAGE_KEY) } catch {}
   if (raw !== cachedRaw) {
     cachedRaw = raw
-    try { cachedItems = raw ? JSON.parse(raw) : EMPTY } catch { cachedItems = EMPTY }
+    try { cachedItems = raw ? keepCurrent(JSON.parse(raw)) : EMPTY } catch { cachedItems = EMPTY }
   }
   return cachedItems
 }
