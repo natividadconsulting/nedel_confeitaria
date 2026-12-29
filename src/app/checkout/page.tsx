@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
+import Image from 'next/image'
 import { pageview } from '@vercel/analytics'
 import { track } from '@/lib/track'
 import { useCart } from '@/context/CartContext'
@@ -253,6 +254,7 @@ export default function CheckoutPage() {
       <header className="sticky top-0 z-10 bg-[#FDF8F0] border-b border-amber-100 shadow-sm">
         <div className="max-w-xl mx-auto px-4 py-3 flex items-center gap-3">
           <button onClick={() => router.back()} className="text-stone-500 hover:text-stone-700 text-2xl leading-none">←</button>
+          <Image src="/logo.png" alt="Confeitaria Nedel" width={32} height={32} className="rounded-lg" />
           <h1 className="text-lg font-bold text-stone-800">Finalizar Pedido</h1>
         </div>
       </header>

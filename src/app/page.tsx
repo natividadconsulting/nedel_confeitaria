@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Image from 'next/image'
 import { categories } from '@/data/menu'
 import { Product } from '@/types'
 import { useCart } from '@/context/CartContext'
@@ -45,9 +46,12 @@ export default function Home() {
       {/* Header */}
       <header className="sticky top-0 z-30 bg-[#FDF8F0] border-b border-amber-100 shadow-sm">
         <div className="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between">
-          <div>
-            <h1 className="text-xl font-bold text-amber-900 leading-tight">Confeitaria Nedel</h1>
-            <p className="text-xs text-stone-500">Excelência em Sabores</p>
+          <div className="flex items-center gap-2.5 min-w-0">
+            <Image src="/logo.png" alt="" width={40} height={40} priority className="rounded-xl shrink-0" />
+            <div>
+              <h1 className="text-xl font-bold text-amber-900 leading-tight">Confeitaria Nedel</h1>
+              <p className="text-xs text-stone-500">Excelência em Sabores</p>
+            </div>
           </div>
           <button
             onClick={() => setIsOpen(true)}
