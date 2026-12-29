@@ -2,6 +2,7 @@
 
 import { useCart } from '@/context/CartContext'
 import { useRouter } from 'next/navigation'
+import { categories } from '@/data/menu'
 
 function formatPrice(n: number) {
   return n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
@@ -78,6 +79,26 @@ export default function CartSidebar() {
             ))}
           </div>
         )}
+
+        {(() => {
+          // Loose salgados/doces bought one by one in a category that has Montar Sua Caixa
+          const tips = categories
+            .filter(c => ['salgados-tradicionais', 'salgados-especiais', 'salgados-diferenciados', 'doces-tradicionais'].includes(c.id))
+            .map(c => {
+              const loose = items.filter(i => i.categoryId === c.id && i.bulkLabel?.startsWith('Por unidade'))
+              const units = loose.reduce((n, i) => n + i.quantity, 0)
+              const cost = loose.reduce((n, i) => n + i.unitPrice * i.quantity, 0)
+              const box = c.products.find(p => p.type === 'bulk')?.bulkOptions?.find(o => o.quantity === 100)
+              return { c, units, cost, box }
+            })
+            .filter(t => t.box && t.units >= 30)
+          return tips.map(t => (
+            <div key={t.c.id} className="mx-5 mb-2 bg-amber-50 border-2 border-amber-300 rounded-xl p-3 text-sm text-stone-700">
+              💡 Você escolheu {t.units} {t.c.name.toLowerCase()} avulsos ({formatPrice(t.cost)}).
+              Na <strong>Montar Sua Caixa</strong> (no topo de {t.c.name}) você mistura os sabores: 100 por {formatPrice(t.box!.price)}.
+            </div>
+          ))
+        })()}
 
         <div className="px-5 py-4 border-t border-stone-100 space-y-3">
           <div className="flex items-center justify-between">

@@ -9,6 +9,7 @@ interface Props {
   categoryId: string
   categoryName: string
   onClose: () => void
+  onOpenCaixa?: () => void
 }
 
 function formatPrice(n: number) {
@@ -19,7 +20,7 @@ function roundUp25(n: number) {
   return Math.ceil(n * 4) / 4
 }
 
-export default function ProductModal({ product, categoryId, categoryName, onClose }: Props) {
+export default function ProductModal({ product, categoryId, categoryName, onClose, onOpenCaixa }: Props) {
   const { addItem } = useCart()
   const [selectedSize, setSelectedSize] = useState(product.sizes?.[0] ?? null)
   const [selectedFilling, setSelectedFilling] = useState(product.fillings?.[0] ?? null)
@@ -371,6 +372,22 @@ export default function ProductModal({ product, categoryId, categoryName, onClos
             </div>
           )}
 
+
+          {/* Nudge to the box when buying loose (Roseli/Thai 2026-12-29: customers pay R$1,40 each instead of using the box) */}
+          {product.type === 'bulk' && selectedBulk && selectedBulk.quantity === 1 && onOpenCaixa && (() => {
+            const box = product.bulkOptions?.find(o => o.quantity === 100)
+            return box ? (
+              <div className="bg-amber-50 border-2 border-amber-300 rounded-xl p-3">
+                <p className="text-sm text-stone-700">
+                  <strong>Vai levar vários sabores?</strong> Na Montar Sua Caixa você mistura os sabores e paga menos: 100 por {box.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}.
+                </p>
+                <button
+                  onClick={() => { onClose(); onOpenCaixa() }}
+                  className="mt-2 w-full bg-amber-600 hover:bg-amber-700 text-white font-semibold py-3 rounded-xl"
+                >🥟 Montar Sua Caixa</button>
+              </div>
+            ) : null
+          })()}
 
           {/* Bulk: units */}
           {product.type === 'bulk' && selectedBulk && selectedBulk.quantity === 1 && (

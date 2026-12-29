@@ -109,12 +109,18 @@ export default function Home() {
             onClick={() => setShowBandeja(true)}
             className="w-full bg-amber-600 hover:bg-amber-700 text-white rounded-2xl p-4 text-left transition-colors"
           >
-            <p className="font-bold text-base">🥟 Montar Sua Caixa</p>
-            <p className="text-sm text-amber-100 mt-0.5">Mix à sua escolha — 50un ou 100un</p>
-            <div className="flex gap-4 mt-2 text-xs text-amber-200">
-              {caixaTiers.filter(t => t.quantity >= 50).map(t => (
-                <span key={t.quantity}>{t.quantity}un · {formatPrice(t.price)}</span>
-              ))}
+            {/* On phones there is no hover, so the banner has to look tappable on its own (Jonas 2026-12-29) */}
+            <div className="flex items-center gap-3">
+              <div className="flex-1 min-w-0">
+                <p className="font-bold text-base">🥟 Montar Sua Caixa</p>
+                <p className="text-sm text-amber-100 mt-0.5">Misture os sabores que quiser — 50un ou 100un</p>
+                <div className="flex gap-4 mt-2 text-xs text-amber-200">
+                  {caixaTiers.filter(t => t.quantity >= 50).map(t => (
+                    <span key={t.quantity}>{t.quantity}un · {formatPrice(t.price)}</span>
+                  ))}
+                </div>
+              </div>
+              <span className="shrink-0 bg-white text-amber-700 font-bold text-sm px-4 py-2.5 rounded-full shadow">Montar ›</span>
             </div>
           </button>
         )}
@@ -196,6 +202,7 @@ export default function Home() {
           categoryId={selectedProduct.categoryId}
           categoryName={selectedProduct.categoryName}
           onClose={() => setSelectedProduct(null)}
+          onOpenCaixa={showCaixaBanner && selectedProduct.categoryId === activeCat.id ? () => setShowBandeja(true) : undefined}
         />
       )}
 
