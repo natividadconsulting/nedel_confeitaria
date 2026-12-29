@@ -92,6 +92,17 @@ Vercel MCP configured at user level (`~/.claude-jonas/.claude.json`, transport: 
 
 ## One look for every Nedel tool (Jonas, 2026-12-29)
 
-Anything built for Nedel (this site, the Nedel Insights dashboard in `nl_dev/infra/nedel-insights/`, future pages)
+Anything built for Nedel (this site, the Painel de Pedidos at `/painel`, future pages)
 uses this site's look: cream `#FDF8F0` background, white rounded cards, amber-600 `#d97706` buttons and accents,
 amber-900 titles, stone text, Geist font, the Nedel logo, Portuguese text. Not the jonasnatividad.xyz dark theme.
+
+## Painel de Pedidos (Nedel Insights, moved here 2026-12-29)
+
+Private stats page at `/painel` for Roseli and the family (built on jonasnatividad.xyz the same morning, moved here so
+every Nedel tool has one look and one domain). Pieces: `src/proxy.ts` (locks `/painel` and its API),
+`src/lib/painelAuth.ts` (one family password `PAINEL_PASSWORD`, signed 30-day cookie keyed by `PAINEL_SECRET`; both are
+Vercel production env vars; Jonas sets the password with `~/nedel-painel-senha.sh`, then redeploy), `src/lib/db.ts`
+(free Neon Postgres "nedel-insights" from Vercel Storage, table `insight_events`), `/api/collect` (same-site tracker;
+`insightsLib.clean` keeps only products, amounts and choices, never names, phones or addresses), `/api/painel/summary`.
+Local demo with sample data and no login: `npm run build && PAINEL_DEMO_FILE=<events.jsonl> npx next start -p 3460`
+(ignored on Vercel). Neon's own console needs an email code on Jonas's account (not done yet).
