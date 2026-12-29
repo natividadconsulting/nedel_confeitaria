@@ -1,7 +1,8 @@
 // Anonymous order stats for Nedel's private dashboard (Nedel Insights, 2026-12-29).
 // Sends only product ids, amounts and choices: never names, phone numbers or addresses.
 // A random id per browser tab (sessionStorage, no cookie) lets the dashboard count steps per visit.
-const ENDPOINT = 'https://jonasnatividad.xyz/nedel/collect'
+// Same site since 2026-12-29 (was jonasnatividad.xyz/nedel/collect): saved in the project's Neon database
+const ENDPOINT = '/api/collect'
 const LIVE_HOST = 'nedel-confeitaria-pedidos.vercel.app'
 
 function sessionId(): string {
