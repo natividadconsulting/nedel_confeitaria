@@ -4,6 +4,7 @@ import { createContext, useContext, useState, useCallback, useRef, useSyncExtern
 import { usePathname } from 'next/navigation'
 import { CartItem } from '@/types'
 import { categories } from '@/data/menu'
+import { track } from '@/lib/track'
 
 interface CartContextType {
   items: CartItem[]
@@ -83,6 +84,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const addItem = useCallback((item: Omit<CartItem, 'cartId'>) => {
     const cartId = `${item.productId}-${Date.now()}-${Math.random()}`
     setItems(prev => [...prev, { ...item, cartId }])
+    track('add', {
+      p: item.productId, c: item.categoryId, n: item.name, q: item.quantity,
+      v: item.unitPrice * item.quantity, loose: !!item.bulkLabel?.startsWith('Por unidade'),
+    })
     setToast(`Adicionado ao pedido: ${item.name}`)
     if (toastTimer.current) clearTimeout(toastTimer.current)
     toastTimer.current = setTimeout(() => setToast(null), 2500)

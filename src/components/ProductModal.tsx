@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { Product } from '@/types'
 import { useCart } from '@/context/CartContext'
+import { track } from '@/lib/track'
 
 interface Props {
   product: Product
@@ -40,6 +41,10 @@ export default function ProductModal({ product, categoryId, categoryName, onClos
   const isSalgadoBulk = product.type === 'bulk' && categoryId.startsWith('salgados-') && categoryId !== 'salgados-lanche'
   const showPelotine = (isSalgadoBulk && selectedBulk?.quantity === 100 && product.pelotine !== 'com-only') || product.pelotine === 'sem-com'
   const comOnlyPelotine = product.pelotine === 'com-only'
+
+  useEffect(() => {
+    track('view', { p: product.id, c: categoryId, n: product.name })
+  }, [product.id, product.name, categoryId])
 
   useEffect(() => {
     document.body.style.overflow = 'hidden'

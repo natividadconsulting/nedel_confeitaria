@@ -1,8 +1,9 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import { Product } from '@/types'
 import { useCart } from '@/context/CartContext'
+import { track } from '@/lib/track'
 
 function formatPrice(n: number) {
   return n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
@@ -24,6 +25,7 @@ export default function BandejaModal({ products, categoryId, categoryName, onClo
   const [bandejaSize, setBandejaSize] = useState<50 | 100>(100)
   const [quantities, setQuantities] = useState<Record<string, number>>({})
   const [withPelotine, setWithPelotine] = useState(false)
+  useEffect(() => { track('box', { c: categoryId }) }, [categoryId])
 
   const tiers = useMemo(() => {
     const opts = products[0]?.bulkOptions ?? []

@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { pageview } from '@vercel/analytics'
+import { track } from '@/lib/track'
 import { useCart } from '@/context/CartContext'
 import { CheckoutData } from '@/types'
 
@@ -93,6 +94,7 @@ export default function CheckoutPage() {
   const router = useRouter()
 
   useEffect(() => { setIsOpen(false) }, [setIsOpen])
+  useEffect(() => { track('checkout') }, [])
 
   const [form, setForm] = useState<CheckoutData>({
     name: '',
@@ -179,6 +181,19 @@ export default function CheckoutPage() {
             onClick={() => {
               // Funnel step 3: tapped the WhatsApp button (not proof the message was sent)
               pageview({ route: '/checkout/whatsapp', path: '/checkout/whatsapp' })
+              // What was ordered, for Nedel's dashboard: products, amounts and choices only (no name, phone or address)
+              const want = form.preferredDate ? new Date(form.preferredDate + 'T12:00:00') : null
+              const today = new Date(); today.setHours(12, 0, 0, 0)
+              track('order', {
+                v: order.total, del: form.deliveryType, pay: form.paymentMethod,
+                lead: want ? Math.round((want.getTime() - today.getTime()) / 86400000) : undefined,
+                dow: want ? want.getDay() : undefined,
+                hr: form.preferredTime ? Number(form.preferredTime.slice(0, 2)) : undefined,
+                items: items.map(i => ({
+                  p: i.productId, c: i.categoryId, n: i.name, q: i.quantity, v: i.unitPrice * i.quantity,
+                  loose: !!i.bulkLabel?.startsWith('Por unidade'),
+                })),
+              })
               clearCart(); setTimeout(() => router.push('/'), 1000)
             }}
             className="w-full flex items-center justify-center gap-3 bg-green-500 hover:bg-green-600 text-white font-bold py-5 rounded-2xl text-lg transition-colors shadow-lg"
@@ -410,6 +425,7 @@ export default function CheckoutPage() {
                 setOrder({ waUrl: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, total })
                 // Funnel step 2 (free on Hobby: counted as a page in Vercel Analytics)
                 pageview({ route: '/checkout/confirmado', path: '/checkout/confirmado' })
+                track('confirm', { v: total })
               }}
             disabled={!isValid}
             className="w-full bg-amber-600 hover:bg-amber-700 disabled:bg-stone-300 disabled:cursor-not-allowed text-white font-bold py-4 rounded-2xl text-base transition-colors flex items-center justify-between px-5"
