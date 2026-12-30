@@ -21,7 +21,11 @@ Path A will probably work too; Meta's help also notes "Not all accounts have acc
 What we know about her accounts (public, 2026-12-30): Instagram **@nedelconfeitaria** (~4.4K followers, link in bio to
 the site, so follower metrics work: they need 100+). **Two Facebook Pages**: "NEDEL Confeitaria." (~1.4K followers,
 reviews 4.4) and "Nedel Confeitaria" (~440 followers, posts the same captions as Instagram, so Instagram is probably
-connected to this one). The Instagram API path we use needs the Instagram account connected to a Facebook Page.
+connected to this one). **Confirmed 2026-12-30 in Meta's Ad Library advertiser search:** "Nedel Confeitaria"
+(442, Product/service) is linked to @nedelconfeitaria (4.4K); "NEDEL Confeitaria." (@PadariaconfeitariacafeteriaNedel,
+1.4K, Bakery) is linked to an old Instagram @nedelconfeitaria2010 (51 followers). So `META_PAGE_ID` = the "Nedel
+Confeitaria" Page. No ads running on it now (Ad Library, all countries); Meta doesn't keep past non-political ads for
+Brazil, so past boosts can't be seen. The Instagram API path we use needs the Instagram account connected to a Facebook Page.
 Not known: whether she has a business portfolio (Meta Business Suite), who owns each Page, and whether she has an ad
 account (boosting from the Instagram app creates one).
 
@@ -64,6 +68,10 @@ Blockers found in Meta's coexistence docs (2026-12-29):
 - After linking, on her phone app: **broadcast lists are turned off**, disappearing messages off in 1:1 chats,
   view-once and live location off; group chats aren't synced. Needs WhatsApp Business app 2.24.17+.
 - Brazil support: not stated on the page read.
+- Re-read by Claude 2026-12-30 (Meta "Onboard WhatsApp Business app users", updated Dec 7, 2026): confirms the Tech
+  Provider requirement, app 2.24.17+, broadcast lists disabled (existing ones read-only), and adds: on onboarding
+  **all linked devices are unlinked** (she re-links them after), and the WhatsApp account stays in **her business
+  portfolio**, so coexistence needs one. Catalog, labels, quick replies and away messages keep working.
 Ask Roseli whether she uses broadcast lists (listas de transmissão) before going further.
 WhatsApp facts (faq.whatsapp.com via search results, 2026-12-30): every WhatsApp / WhatsApp Business account allows
 "up to four linked devices and one phone at a time"; more than 4 needs multi-agent (Meta Verified for Business). Not
