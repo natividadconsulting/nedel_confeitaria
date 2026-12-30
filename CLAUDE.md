@@ -106,3 +106,6 @@ Vercel production env vars; Jonas sets the password with `~/nedel-painel-senha.s
 `insightsLib.clean` keeps only products, amounts and choices, never names, phones or addresses), `/api/painel/summary`.
 Local demo with sample data and no login: `npm run build && PAINEL_DEMO_FILE=<events.jsonl> npx next start -p 3460`
 (ignored on Vercel). Neon's own console needs an email code on Jonas's account (not done yet).
+Audit 2026-12-30: `/api/collect` stops storing past 600 steps in 10 minutes (it is public and a script can fake the
+Origin); the summary leaves out two test sessions Claude sent while checking (`zztestbbbb22`, `zzauditx01`); delete
+them and drop the filter once Neon's console is open. Meta and WhatsApp setup: META_SETUP.md.
