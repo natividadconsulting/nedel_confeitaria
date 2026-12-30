@@ -47,8 +47,11 @@ export async function GET(request: Request) {
   const days = Math.min(365, Math.max(1, parseInt(new URL(request.url).searchParams.get('days') ?? '30', 10) || 30))
   await ensureTable()
   const q = sql()
-  const rows = await q`select e from insight_events where at > now() - make_interval(days => ${days + 1}) order by at`
-  const first = await q`select min(at) as first from insight_events`
+  // Test steps Claude sent to the live collector while checking it (2026-12-29/30); kept out of the numbers.
+  // (Deleting them needs Neon's console, which wants an email code on Jonas's account.)
+  const rows = await q`select e from insight_events where at > now() - make_interval(days => ${days + 1})
+    and e->>'s' not in ('zztestbbbb22', 'zzauditx01') order by at`
+  const first = await q`select min(at) as first from insight_events where e->>'s' not in ('zztestbbbb22', 'zzauditx01')`
   const events = rows.map(r => r.e)
   const s = summarize(events, { days })
   s.firstEvent = first[0]?.first ? new Date(first[0].first).toISOString() : null

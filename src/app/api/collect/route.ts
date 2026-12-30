@@ -15,6 +15,10 @@ export async function POST(request: Request) {
   try {
     await ensureTable()
     const q = sql()
+    // The collector is public (shoppers' phones post to it) and a script can fake the Origin header. Normal traffic is a
+    // few dozen steps an hour; past 600 in 10 minutes, stop storing so a flood can't fill the free database or skew numbers.
+    const [{ n }] = await q`select count(*)::int as n from insight_events where at > now() - interval '10 minutes'`
+    if (n > 600) return new Response(null, { status: 429 })
     for (const e of events) await q`insert into insight_events (at, e) values (${e.at}, ${JSON.stringify(e)}::jsonb)`
   } catch (err) {
     console.error('collect failed', err)
