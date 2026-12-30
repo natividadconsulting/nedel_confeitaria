@@ -339,7 +339,8 @@ export default function Painel() {
             <p className="flex flex-wrap justify-center gap-1.5">
               {['instagram', 'facebook', 'anuncios', 'whatsapp'].map(part => {
                 const st = s.meta.status.find((x: any) => x.part === part) || (part === 'whatsapp' && s.meta.wa ? { ok: true } : null)
-                return <span key={part} title={st?.msg || ''} className={`px-2 py-0.5 rounded-full ${st?.ok ? 'bg-green-50 text-green-700' : 'bg-stone-100 text-stone-500'}`}>{PART[part]} {st?.ok ? '✓' : '· não conectado'}</span>
+                const err = !st?.ok && String(st?.msg || '').startsWith('erro')
+                return <span key={part} title={st?.msg || ''} className={`px-2 py-0.5 rounded-full ${st?.ok ? 'bg-green-50 text-green-700' : err ? 'bg-amber-50 text-amber-800' : 'bg-stone-100 text-stone-500'}`}>{PART[part]} {st?.ok ? '✓' : err ? '⚠️ erro (avise o Jonas)' : '· não conectado'}</span>
               })}
             </p>
           )}

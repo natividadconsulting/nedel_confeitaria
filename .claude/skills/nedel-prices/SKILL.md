@@ -14,6 +14,10 @@ Never update from one screenshot. "Multiple things changed" means read the whole
 
 ## 1. Read the whole catalog (WhatsApp Web in Chrome)
 
+> 2026-12-30: the WhatsApp Web linked in Jonas's Chrome is now his personal account, not Nedel's. Re-link Nedel's
+> (her phone: Dispositivos conectados → Conectar um dispositivo; WhatsApp allows 4 linked devices, so one may need to
+> be removed first) before reading the catalog, and never open or read other chats.
+
 1. Load the Chrome tools in one ToolSearch call (tabs_context_mcp, tabs_create_mcp, navigate, computer, javascript_tool,
    tabs_close_mcp). Open `https://web.whatsapp.com/`. If it shows a QR code, stop and ask Jonas to log in (never work
    around a login). Dismiss any "What's new" popup.
