@@ -262,7 +262,7 @@ export default function CheckoutPage() {
         <div className="max-w-xl mx-auto px-4 py-3 flex items-center gap-3">
           <button onClick={() => router.back()} className="text-stone-500 hover:text-stone-700 text-2xl leading-none">←</button>
           <Image src="/logo.png" alt="Confeitaria Nedel" width={32} height={32} className="rounded-lg" />
-          <h1 className="text-lg font-bold text-stone-800">Finalizar Pedido</h1>
+          <h1 className="text-lg font-bold text-amber-900">Finalizar Pedido</h1>
         </div>
       </header>
 
