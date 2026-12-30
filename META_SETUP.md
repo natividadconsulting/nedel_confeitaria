@@ -12,8 +12,11 @@ app review (and Business verification) for the permissions the system user wants
 **Plan B (no review):** an app in development mode can use any permission for people who have a role on the app, so
 Jonas (app admin) generates his own token in Graph API Explorer, exchanges it for a 60-day token, and a Page token
 derived from it does not expire. Ads would then need a token refresh every ~60 days (calendar reminder at setup).
-(The dev-mode rule and the Page-token rule are from Claude's knowledge, not re-read on Meta's pages; Graph API Explorer
-shows within minutes whether they hold.)
+Both confirmed on Meta's pages 2026-12-30: Access Levels ("All Business, Consumer, and Gaming apps are automatically
+approved for Standard Access for all permissions and features"; Standard Access permissions can be requested "from app
+users who have a role on the requesting app") and Long-lived tokens ("Long-lived Page access token do not have an
+expiration date"; the person "must have a role on the Page"). Since Business apps get Standard Access automatically,
+Path A will probably work too; Meta's help also notes "Not all accounts have access to system users".
 
 What we know about her accounts (public, 2026-12-30): Instagram **@nedelconfeitaria** (~4.4K followers, link in bio to
 the site, so follower metrics work: they need 100+). **Two Facebook Pages**: "NEDEL Confeitaria." (~1.4K followers,
